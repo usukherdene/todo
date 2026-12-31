@@ -6,11 +6,11 @@ const api = process.env.API_URL;
 
 if (!api) throw new Error("API_URL is not set.");
 
-export const createTask = async (title: string) => {
-  const response = await fetch(`${api}/api/tasks`, {
+export const createNewTask = async (title: string) => {
+  const response = await fetch(`${api}/tasks`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title }),
+    body: JSON.stringify({ name: title }),
   });
 
   if (!response.ok) throw new Error("Could not create Task.");
@@ -19,7 +19,7 @@ export const createTask = async (title: string) => {
 };
 
 export const updateTask = async (id: string, completed: boolean) => {
-  const response = await fetch(`${api}/api/tasks/${id}`, {
+  const response = await fetch(`${api}/tasks/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ completed }),
@@ -28,8 +28,17 @@ export const updateTask = async (id: string, completed: boolean) => {
   revalidatePath("/");
 };
 
-export const deleteTask = async (id: string) => {
-  const response = await fetch(`${api}/api/tasks/${id}`, { method: "DELETE" });
+export const deleteATask = async (id: string) => {
+  const response = await fetch(`${api}/tasks/${id}`, { method: "DELETE" });
   if (!response.ok) throw new Error("Could not delete task.");
   revalidatePath("/");
 };
+
+export const getAllTasks = async () => {
+  const response = await fetch(`${api}/tasks`);
+
+  if (!response.ok) throw new Error("Could not get tasks.");
+
+  return await response.json();
+};
+

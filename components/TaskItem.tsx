@@ -3,7 +3,7 @@ import { Task } from "@/types";
 type TaskItemProps = {
   task: Task;
   onDelete: (id: string) => void;
-  onToggle: (id: string) => void;
+  onToggle: (id: string, completed: boolean) => void;
 };
 
 export const TaskItem = ({ task, onDelete, onToggle }: TaskItemProps) => {
@@ -12,7 +12,7 @@ export const TaskItem = ({ task, onDelete, onToggle }: TaskItemProps) => {
   };
 
   const handleToggle = () => {
-    onToggle(task.id);
+    onToggle(task.id, task.completed);
   };
 
   return (
@@ -24,10 +24,12 @@ export const TaskItem = ({ task, onDelete, onToggle }: TaskItemProps) => {
             defaultChecked={task.completed}
             onChange={handleToggle}
             className="peer appearance-none w-5 h-5 rounded-full border border-[#BDCDC2] checked:bg-[#23735A] checked:border-[#23735A] m-[19px]"
-          />{task.completed &&
-          <svg className="m-[19px] absolute left-0.5 w-4 h-4 hidden peer-checked:block pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M11.6654 3.5L5.2487 9.91667L2.33203 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
-          </svg>}
+          />
+          {task.completed && (
+            <svg className="m-[19px] absolute left-0.5 w-4 h-4 hidden peer-checked:block pointer-events-none" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M11.6654 3.5L5.2487 9.91667L2.33203 7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+            </svg>
+          )}
         </label>
 
         <div className="text-[#30483C] text-[14px] font-medium">{task.title}</div>
