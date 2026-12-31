@@ -36,9 +36,11 @@ export const deleteATask = async (id: string) => {
 
 export const getAllTasks = async () => {
   const response = await fetch(`${api}/tasks`);
+  const data = await response.json();
+
 
   if (!response.ok) throw new Error("Could not get tasks.");
 
-  return await response.json();
+  return data.tasks;
 };
 

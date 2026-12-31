@@ -13,7 +13,7 @@ type Props = {
 };
 
 export const TaskControl = ({ tasks }: Props) => {
-  const [filter, setFilter] = useState<FilterType>("All");
+  const [filtering, setFiltering] = useState<FilterType>("All");
 
   const createTask = async (title: string) => {
     await createNewTask(title);
@@ -27,10 +27,12 @@ export const TaskControl = ({ tasks }: Props) => {
     await updateTask(id, !completed);
   };
 
+  console.log(tasks);
+
   const visibleTasks = tasks.filter(
     (task) =>
-      filter === "All" ||
-      (filter === "Active" ? !task.completed : task.completed)
+      filtering === "All" ||
+      (filtering === "Active" ? !task.completed : task.completed)
   );
 
   return (
@@ -39,8 +41,8 @@ export const TaskControl = ({ tasks }: Props) => {
         <TaskHeader />
         <TaskForm onCreateTask={createTask} />
         <TaskFilters
-          filter={filter}
-          onFilter={setFilter}
+          filter={filtering}
+          onFilter={setFiltering}
           tasks={visibleTasks}
         />
         <TaskList
